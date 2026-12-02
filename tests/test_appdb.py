@@ -94,7 +94,7 @@ class Test店舗マスタ同期:
             "SELECT region, count(*) c FROM m_stores GROUP BY region ORDER BY c DESC"
         )
         top = rows[0]
-        assert top["region"] == "大阪" and top["c"] == 16
+        assert top["region"] == "大阪" and top["c"] == 18  # 閉店の1115を含む全店。2026-11 に 1773・8012 が加わり 16→18
 
 
 class Test権限:
