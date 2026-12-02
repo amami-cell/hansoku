@@ -313,6 +313,32 @@ stores:
     pos: "uleji"
     is_shared_facility: false
     active: true
+  - store_code: "1770"
+    store_name: "フレンチ酒場GOLD 横浜ジョイナス店"
+    aliases: ["GOLD 横浜ジョイナス"]
+    yomi: ["ふれんちさかばごーるどよこはまじょいなす"]
+    source_name: "0001770_フレンチ酒場GOLD 横浜ジョイナス店"
+    # 開業日は未確認。分かったら opened: "YYYY-MM-DD" を足す（カバレッジの開店前月判定に使う）。
+    infomart_code: ""
+    infomart_name: ""
+    region: "神奈川"
+    brand: "GOLD"
+    brand_name: "フレンチ酒場GOLD"
+    is_shared_facility: true
+    active: true
+  - store_code: "1773"
+    store_name: "フレンチ酒場GOLD梅田第三ビル"
+    aliases: ["GOLD 第三ビル"]
+    yomi: ["ふれんちさかばごーるどうめだだいさんびる"]
+    source_name: "0001773_フレンチ酒場GOLD梅田第三ビル"
+    # 開業日は未確認。分かったら opened: "YYYY-MM-DD" を足す。
+    infomart_code: ""
+    infomart_name: ""
+    region: "大阪"
+    brand: "GOLD"
+    brand_name: "フレンチ酒場GOLD"
+    is_shared_facility: false
+    active: true
   - store_code: "2004"
     store_name: "んだんだ"
     source_name: "0002004_んだんだ"
@@ -321,5 +347,19 @@ stores:
     region: "東京"
     brand: "NDANDA"
     brand_name: "んだんだ"
+    is_shared_facility: false
+    active: true
+  - store_code: "8012"
+    store_name: "大衆食堂 小松原"
+    aliases: ["こまつ原", "大衆食堂 こまつ原"]
+    yomi: ["たいしゅうしょくどうこまつばら", "こまつばら"]
+    source_name: "0008012_大衆食堂 小松原"
+    # 2026-11-20 オープン（店舗Instagramの告知より）。2026-11 は 11/20 からの部分月。
+    opened: "2026-11-20"
+    infomart_code: ""
+    infomart_name: ""
+    region: "大阪"
+    brand: "KOMATSUBARA"
+    brand_name: "こまつ原"
     is_shared_facility: false
     active: true

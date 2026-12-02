@@ -24,9 +24,9 @@ def _store(code: str, name: str, **overrides) -> Store:
 
 
 def test_全店が読み込める(master):
-    assert len(master) == 24
-    # 1115（泡喰ライ）は2026-08末で閉店＝inactive。稼働店は23。
-    assert len(master.active) == 23
+    assert len(master) == 27
+    # 1115（泡喰ライ）は2026-08末で閉店＝inactive。稼働店は26。
+    assert len(master.active) == 26
 
 
 def test_store_codeが一意(master):
@@ -106,13 +106,15 @@ def test_全店にエリアが割り当てられている(master):
     assert all(s.region for s in master)
 
 
-def test_エリアは5つ(master):
-    assert set(master.regions) == {"大阪", "東京", "京都", "兵庫", "福岡"}
+def test_エリアは6つ(master):
+    # 2026-11 に GOLD 横浜ジョイナス店（1770）が入り、神奈川が増えた。
+    assert set(master.regions) == {"大阪", "東京", "京都", "兵庫", "福岡", "神奈川"}
 
 
-def test_大阪が最多の15店(master):
+def test_大阪が最多の17店(master):
     # 1115（泡喰ライ・大阪）が2026-08末で閉店したため 16→15。
-    assert len(master.in_region("大阪")) == 15
+    # 2026-11 に GOLD梅田第三ビル（1773）・大衆食堂 小松原（8012）が加わり 17。
+    assert len(master.in_region("大阪")) == 17
 
 
 def test_エリアで店舗を引ける(master):

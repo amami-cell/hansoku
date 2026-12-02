@@ -150,7 +150,10 @@ class Testブランド集計:
         brands = analytics.by_brand(loaded, master, date_from=AUG[0], date_to=AUG[1],
                                     metric="sales")
         assert brands["SUSABIYU"] > 0
-        assert len(brands) == len({s.brand for s in master.active})
+        # 8月より後に開業した店のブランド（例: こまつ原 2026-11-20）は8月の実績が無い。
+        expected = {s.brand for s in master.active
+                    if not s.opened or s.opened <= AUG[1].isoformat()}
+        assert len(brands) == len(expected)
 
 
 class Test入力の検証:

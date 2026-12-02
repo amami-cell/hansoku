@@ -37,7 +37,7 @@ function axisLabel(months, i) {
 
 const REGION_COLORS = {
   "大阪": "#2E4A7D", "東京": "#1F7A5C", "京都": "#8A5A2B",
-  "兵庫": "#6E4B8A", "福岡": "#9A3B54", "未分類": "#6B7280",
+  "兵庫": "#6E4B8A", "福岡": "#9A3B54", "神奈川": "#2F7F8C", "未分類": "#6B7280",
 };
 const regionColor = r => REGION_COLORS[r] || "#6B7280";
 
