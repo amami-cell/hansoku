@@ -68,13 +68,13 @@ class Test要因メモ:
 
 class Test店舗マスタ同期:
     def test_全店が入る(self, appdb, master):
-        assert appdb.sync_stores(master.all) == 24
-        assert appdb.query("SELECT count(*) c FROM m_stores")[0]["c"] == 24
+        assert appdb.sync_stores(master.all) == 27
+        assert appdb.query("SELECT count(*) c FROM m_stores")[0]["c"] == 27
 
     def test_再同期しても重複しない(self, appdb, master):
         appdb.sync_stores(master.all)
         appdb.sync_stores(master.all)
-        assert appdb.query("SELECT count(*) c FROM m_stores")[0]["c"] == 24
+        assert appdb.query("SELECT count(*) c FROM m_stores")[0]["c"] == 27
 
     def test_変更が反映される(self, appdb, master):
         appdb.sync_stores(master.all)
@@ -105,9 +105,9 @@ class Test権限:
 
     def test_adminは全店見られる(self, seeded):
         seeded.grant_admin("amami@8sin.co.jp")
-        # 稼働24店中1115（曲ル角ニハ泡喰ライ）は2026-08末で閉店＝active:false なので、
-        # 全店同期は24だが admin の閲覧範囲（稼働店）は23。
-        assert len(seeded.stores_for("amami@8sin.co.jp")) == 23
+        # 全27店中1115（曲ル角ニハ泡喰ライ）は2026-08末で閉店＝active:false なので、
+        # 全店同期は27だが admin の閲覧範囲（稼働店）は26。
+        assert len(seeded.stores_for("amami@8sin.co.jp")) == 26
 
     def test_店長は担当店だけ見られる(self, seeded):
         seeded.grant("tencho@example.com", "1015", "manager")
@@ -272,13 +272,13 @@ class Testスキーマの移行:
         )
         assert "infomart_code" in {c["column_name"] for c in columns}
         # 移行後に書き込めることまで確かめる（列があるだけでは足りない）
-        assert appdb.sync_stores(master.all) == 24
+        assert appdb.sync_stores(master.all) == 27
 
     def test_移行しても既存データは消えない(self, appdb, master):
         appdb.sync_stores(master.all)
         appdb.execute("ALTER TABLE m_stores DROP COLUMN IF EXISTS infomart_code")
         appdb.ensure_schema()
-        assert appdb.query("SELECT count(*) c FROM m_stores")[0]["c"] == 24
+        assert appdb.query("SELECT count(*) c FROM m_stores")[0]["c"] == 27
 
 
 class Test鍵の移行:
